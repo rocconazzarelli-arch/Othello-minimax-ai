@@ -1,3 +1,5 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.webp"><img src="docs/cover-light.webp" alt="An Othello position reached by the agent playing against itself" width="100%"></picture>
+
 # Othello Minimax AI
 
 An Othello/Reversi agent built with **minimax search**, **alpha-beta pruning**, move ordering, and a learned positional evaluation table.
