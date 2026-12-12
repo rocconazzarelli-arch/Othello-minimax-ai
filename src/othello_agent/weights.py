@@ -1,7 +1,9 @@
-tabela_primeiro_jogador = [9.110477151764547,  5.892432648133396,  2.491399290673227,  2.8207916720426747,  -0.5705094025707736,  1.8625255392294184,  -1.8526336872524891,  2.4612809038418573,  0.4611443581400388,  0.6407942134955569]
-tabela_segundo_jogador = [8.290105264077315,  3.409432169230354, 6.4276605180493895, -2.611177989812589, -1.8625379023217041, -3.224540503786399, 3.8136653824008855, 0.9617150573772308, -0.27664772645096375, -0.42365141244078497]
+"""Positional weights: ten learned values per player, shared by symmetric squares."""
 
-indice_coeficientes = [\
+first_player_weights = [9.110477151764547,  5.892432648133396,  2.491399290673227,  2.8207916720426747,  -0.5705094025707736,  1.8625255392294184,  -1.8526336872524891,  2.4612809038418573,  0.4611443581400388,  0.6407942134955569]
+second_player_weights = [8.290105264077315,  3.409432169230354, 6.4276605180493895, -2.611177989812589, -1.8625379023217041, -3.224540503786399, 3.8136653824008855, 0.9617150573772308, -0.27664772645096375, -0.42365141244078497]
+
+weight_index = [\
   [  0,  1,  2,  3,  3,  2,  1,  0],\
   [  1,  4,  5,  6,  6,  5,  4,  1],\
   [  2,  5,  7,  8,  8,  7,  5,  2],\
@@ -11,8 +13,8 @@ indice_coeficientes = [\
   [  1,  4,  5,  6,  6,  5,  4,  1],\
   [  0,  1,  2,  3,  3,  2,  1,  0]]
 
-max_coef = 9
-coordenadas_com_coeficiente = [[] for i in range(max_coef+1)]
-for i, linha in enumerate(indice_coeficientes):
-  for j, idx in enumerate(linha):
-    coordenadas_com_coeficiente[idx].append((i,j))
+max_weight = 9
+squares_by_weight = [[] for i in range(max_weight+1)]
+for i, row in enumerate(weight_index):
+  for j, idx in enumerate(row):
+    squares_by_weight[idx].append((i,j))
