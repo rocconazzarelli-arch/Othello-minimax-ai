@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.svg"><img src="docs/cover-light.svg" alt="The agent plays an Othello game against itself while two counters compare the positions explored with and without pruning" width="100%"></picture>
+<img src="docs/cover.svg" alt="The agent plays an Othello game against itself while two counters compare the positions explored with and without pruning" width="100%">
 
 # Othello Minimax AI
 
@@ -25,7 +25,7 @@ Against a random player, the agent won 99 games out of 100 (`--games 100 --seed 
 The agent assumes that the opponent always picks the reply that hurts it most. That is what lets it stop reading early,
 as in this position from a real game:
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/prune-dark.svg"><img src="docs/prune-light.svg" alt="A move with four replies. The first reply is worth 69 after reading all four answers; each of the other three is refused after its first answer, so 12 positions out of 19 are never opened" width="100%"></picture>
+<img src="docs/film.svg" alt="An Othello position is scored by adding the learned value of every square that holds a disc. Then a tree: four replies, nineteen answers. The first reply is worth 69; the others are abandoned after one answer, because they already give more" width="100%">
 
 The numbers are the agent's score of a position, multiplied by 100: the higher, the better for the agent. It reads four moves ahead in the middle
 of the game and six once ten or fewer squares are empty, trying the most promising moves first so that the cuts come early.
@@ -34,7 +34,7 @@ of the game and six once ten or fewer squares are empty, trying the most promisi
 
 At the end of each line, the values below are added for the agent's discs and subtracted for the opponent's.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/weights-dark.svg"><img src="docs/weights-light.svg" alt="Two Othello boards showing the learned value of every square, as first and as second player" width="100%"></picture>
+<img src="docs/weights.svg" alt="Two Othello boards showing the learned value of every square, as first and as second player" width="100%">
 
 The agent was never told that corners matter: the learned table gives them the highest value, and marks as
 risky the squares diagonal to them, which hand the corner to the opponent.
