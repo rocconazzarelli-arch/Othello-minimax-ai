@@ -22,11 +22,17 @@ Against a random player, the agent won 99 games out of 100 (`--games 100 --seed 
 
 ## How it decides
 
-1. **Search.** Depth-limited minimax with alpha-beta pruning: four plies in the middle game, six once ten or
-   fewer squares are empty.
-2. **Move ordering.** Moves that look best one ply ahead are tried first, which makes the pruning cut earlier.
-3. **Evaluation.** The values below are added for the agent's discs and subtracted for the opponent's, and a `tanh` keeps the score
-   between −1 and 1.
+The agent assumes that the opponent always picks the reply that hurts it most. That is what lets it stop reading early,
+as in this position from a real game:
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/prune-dark.svg"><img src="docs/prune-light.svg" alt="A move with four replies. The first reply is worth 69 after reading all four answers; each of the other three is refused after its first answer, so 12 positions out of 19 are never opened" width="100%"></picture>
+
+The numbers are the agent's score of a position, multiplied by 100: the higher, the better for the agent. It reads four moves ahead in the middle
+of the game and six once ten or fewer squares are empty, trying the most promising moves first so that the cuts come early.
+
+### What a square is worth
+
+At the end of each line, the values below are added for the agent's discs and subtracted for the opponent's.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/weights-dark.svg"><img src="docs/weights-light.svg" alt="Two Othello boards showing the learned value of every square, as first and as second player" width="100%"></picture>
 
